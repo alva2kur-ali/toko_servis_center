@@ -1,18 +1,15 @@
-// ==========================================
-// KONFIGURASI UTAMA (GANTI SESUAI TOKO ANDA)
-// ==========================================
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwAEKZhzWJT31rtyIMcnvttx45zmEwjh8F7ABldpaBtIyiEQTumBfuIVC_VJxEyZSFp/exec';
-const ADMIN_WA_NUMBER = '6281394119545'; // Format internasional tanpa '+' atau spasi
-const NAMA_TOKO = 'TechPart & Servis';
+const APPS_SCRIPT_URL = (typeof TOKO_CONFIG !== 'undefined' && TOKO_CONFIG.appsScriptUrl) || '';
+const ADMIN_WA_NUMBER = (typeof TOKO_CONFIG !== 'undefined' && TOKO_CONFIG.adminWa) || '6281234567890';
+const NAMA_TOKO = (typeof TOKO_CONFIG !== 'undefined' && TOKO_CONFIG.namaToko) || 'TechPart & Servis';
 
 const SAMPLE_DATA = [
-  { id: 'SPR-001', nama: 'SSD NVMe 512GB Gen3', kategori: 'Storage & RAM', tipe: 'Produk', harga: 585000, stok: 7, gambar: 'https://placehold.co/400x400/1e293b/34d399?text=SSD+NVMe+512GB', deskripsi: 'Kecepatan baca tinggi, cocok upgrade laptop lama maupun baru.', badge: 'Terlaris' },
-  { id: 'SPR-002', nama: 'RAM DDR4 8GB 3200MHz SODIMM', kategori: 'Storage & RAM', tipe: 'Produk', harga: 295000, stok: 10, gambar: 'https://placehold.co/400x400/1e293b/34d399?text=RAM+DDR4+8GB', deskripsi: 'Mendukung multitasking dan aplikasi perkantoran/desain.', badge: 'Ready' },
-  { id: 'SPR-003', nama: 'Keyboard Laptop Universal / Seri Populer', kategori: 'Sparepart Laptop', tipe: 'Produk', harga: 165000, stok: 5, gambar: 'https://placehold.co/400x400/1e293b/34d399?text=Keyboard+Laptop', deskripsi: 'Cek tipe seri laptop Anda sebelum order.', badge: 'Garansi' },
-  { id: 'SPR-004', nama: 'Tinta Refill Printer 1 Set (4 Botol)', kategori: 'Sparepart Printer', tipe: 'Produk', harga: 140000, stok: 15, gambar: 'https://placehold.co/400x400/1e293b/34d399?text=Tinta+Printer', deskripsi: 'Hasil cetak tajam, aman untuk head printer.', badge: 'Hemat' },
-  { id: 'SRV-001', nama: 'Servis Cleaning Fan + Ganti Thermal Paste', kategori: 'Servis Laptop', tipe: 'Jasa', harga: 100000, stok: 999, gambar: 'https://placehold.co/400x400/0f172a/38bdf8?text=Servis+Laptop', deskripsi: 'Mengatasi laptop cepat panas, mati mendadak, atau kipas bising.', badge: 'Bisa Ditunggu' },
-  { id: 'SRV-002', nama: 'Perbaikan Engsel & Casing Laptop', kategori: 'Servis Laptop', tipe: 'Jasa', harga: 175000, stok: 999, gambar: 'https://placehold.co/400x400/0f172a/38bdf8?text=Perbaikan+Engsel', deskripsi: 'Perkuatan dudukan baut engsel agar layar tidak mudah patah.', badge: 'Bergaransi' },
-  { id: 'SRV-003', nama: 'Servis Printer (Head Buntu / Paper Jam / Blink)', kategori: 'Servis Printer', tipe: 'Jasa', harga: 85000, stok: 999, gambar: 'https://placehold.co/400x400/0f172a/fbbf24?text=Servis+Printer', deskripsi: 'Pembersihan jalur tinta, roller penarik kertas, dan pengecekan error.', badge: 'Toko & Jemput' }
+  { id: 'SPR-001', nama: 'SSD NVMe 512GB Gen3', kategori: 'Storage & RAM', tipe: 'Produk', harga: 585000, stok: 7, gambar: 'https://placehold.co/400x400/0f172a/34d399?text=SSD+NVMe+512GB', deskripsi: 'Kecepatan baca tinggi untuk upgrade laptop harian maupun kerja berat.', badge: 'Terlaris' },
+  { id: 'SPR-002', nama: 'RAM DDR4 8GB 3200MHz SODIMM', kategori: 'Storage & RAM', tipe: 'Produk', harga: 295000, stok: 10, gambar: 'https://placehold.co/400x400/0f172a/34d399?text=RAM+DDR4+8GB', deskripsi: 'Solusi anti lemot saat buka banyak tab dan aplikasi.', badge: 'Ready' },
+  { id: 'SPR-003', nama: 'Baterai Laptop Original / OEM', kategori: 'Sparepart Laptop', tipe: 'Produk', harga: 275000, stok: 6, gambar: 'https://placehold.co/400x400/0f172a/34d399?text=Baterai+Laptop', deskripsi: 'Kapasitas stabil, sertakan seri laptop saat konfirmasi.', badge: 'Bergaransi' },
+  { id: 'SPR-004', nama: 'Tinta Refill Printer 1 Set (4 Warna)', kategori: 'Sparepart Printer', tipe: 'Produk', harga: 135000, stok: 14, gambar: 'https://placehold.co/400x400/0f172a/34d399?text=Tinta+Printer', deskripsi: 'Warna tajam dan aman untuk head printer inkjet.', badge: 'Hemat' },
+  { id: 'SRV-001', nama: 'Servis Cleaning Fan + Ganti Thermal Paste', kategori: 'Servis Laptop', tipe: 'Jasa', harga: 100000, stok: 999, gambar: 'https://placehold.co/400x400/082f49/38bdf8?text=Servis+Laptop', deskripsi: 'Atasi overheat, kipas berisik, dan mati mendadak.', badge: 'Bisa Ditunggu' },
+  { id: 'SRV-002', nama: 'Perbaikan Engsel & Casing Laptop', kategori: 'Servis Laptop', tipe: 'Jasa', harga: 175000, stok: 999, gambar: 'https://placehold.co/400x400/082f49/38bdf8?text=Servis+Engsel', deskripsi: 'Perkuatan dudukan engsel agar casing tidak terangkat.', badge: 'Bergaransi' },
+  { id: 'SRV-003', nama: 'Servis Printer (Head Buntu / Paper Jam / Blink)', kategori: 'Servis Printer', tipe: 'Jasa', harga: 85000, stok: 999, gambar: 'https://placehold.co/400x400/1e1b4b/facc15?text=Servis+Printer', deskripsi: 'Pembersihan head, roller penarik kertas, dan reset error.', badge: 'Toko & Jemput' }
 ];
 
 let katalogData = [];
@@ -24,16 +21,40 @@ function formatRupiah(angka) {
   return 'Rp ' + Number(angka || 0).toLocaleString('id-ID');
 }
 
-function initWaConsultLink() {
-  const btn = document.getElementById('waKonsultasiBtn');
-  const teks = `Halo *${NAMA_TOKO}*, saya ingin konsultasi mengenai sparepart / servis laptop atau printer.`;
-  btn.href = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(teks)}`;
+function showToast(pesan, type = 'success') {
+  const container = document.getElementById('toastContainer');
+  const el = document.createElement('div');
+  const styleClass = type === 'error'
+    ? 'bg-red-600 text-white border-red-400/40'
+    : 'bg-slate-900 text-emerald-300 border-emerald-400/40';
+
+  el.className = `px-4 py-2.5 rounded-xl border shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition ${styleClass}`;
+  el.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i><span>${pesan}</span>`;
+  container.appendChild(el);
+
+  setTimeout(() => {
+    el.style.opacity = '0';
+    setTimeout(() => el.remove(), 250);
+  }, 2800);
+}
+
+function initBranding() {
+  if (typeof TOKO_CONFIG !== 'undefined') {
+    document.querySelectorAll('[data-store-name]').forEach(el => { el.textContent = TOKO_CONFIG.namaToko; });
+    document.querySelectorAll('[data-store-tagline]').forEach(el => { el.textContent = TOKO_CONFIG.tagline; });
+    document.title = `${TOKO_CONFIG.namaToko} — ${TOKO_CONFIG.tagline}`;
+  }
+  const waBtn = document.getElementById('waHeroBtn');
+  if (waBtn) {
+    const teks = `Halo *${NAMA_TOKO}*, saya ingin bertanya tentang sparepart / servis laptop atau printer.`;
+    waBtn.href = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(teks)}`;
+  }
 }
 
 async function fetchKatalog(forceRefresh = false) {
   const grid = document.getElementById('katalogGrid');
   grid.innerHTML = Array.from({ length: 4 }, () =>
-    `<div class="bg-white rounded-xl border border-slate-200 p-3 h-64 animate-pulse"></div>`
+    `<div class="bg-white rounded-2xl border border-slate-200 p-3 h-72 animate-pulse"></div>`
   ).join('');
 
   if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.startsWith('MASUKKAN_URL')) {
@@ -43,7 +64,7 @@ async function fetchKatalog(forceRefresh = false) {
     return;
   }
 
-  const cacheKey = 'katalog_cache_v1';
+  const cacheKey = 'katalog_cache_v2';
   if (!forceRefresh) {
     const cached = sessionStorage.getItem(cacheKey);
     if (cached) {
@@ -55,7 +76,7 @@ async function fetchKatalog(forceRefresh = false) {
   }
 
   try {
-    const res = await fetch(APPS_SCRIPT_URL);
+    const res = await fetch(`${APPS_SCRIPT_URL}?action=katalog`);
     const json = await res.json();
     if (json.status !== 'success') throw new Error(json.message || 'Gagal memuat katalog.');
     katalogData = json.data || [];
@@ -63,7 +84,7 @@ async function fetchKatalog(forceRefresh = false) {
     renderKategoriList();
     renderKatalog();
   } catch (err) {
-    grid.innerHTML = `<div class="col-span-full bg-red-50 border border-red-200 text-red-700 rounded-xl p-6 text-center text-sm">
+    grid.innerHTML = `<div class="col-span-full bg-red-50 border border-red-200 text-red-700 rounded-2xl p-6 text-center text-sm">
       Gagal mengambil data dari Google Apps Script: ${err.message}
     </div>`;
   }
@@ -74,8 +95,8 @@ function selectTipe(tipe) {
   document.querySelectorAll('.tipe-btn').forEach(btn => {
     const isSelected = btn.dataset.tipe === tipe;
     btn.className = isSelected
-      ? 'tipe-btn shrink-0 text-left px-3 py-2 rounded-lg text-sm font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200'
-      : 'tipe-btn shrink-0 text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50';
+      ? 'tipe-btn shrink-0 text-left px-3 py-2 rounded-xl text-sm font-bold bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 shadow-xs'
+      : 'tipe-btn shrink-0 text-left px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition';
   });
   renderKatalog();
 }
@@ -105,7 +126,7 @@ function renderKategoriList() {
       <li class="shrink-0">
         <button
           onclick="selectKategori('${kat.replace(/'/g, "\\'")}')"
-          class="w-full text-left px-3 py-1.5 rounded-lg text-sm transition ${isActive ? 'bg-slate-900 text-white font-semibold' : 'text-slate-600 hover:bg-slate-100'}"
+          class="w-full text-left px-3 py-1.5 rounded-xl text-sm transition ${isActive ? 'bg-slate-900 text-emerald-300 font-bold shadow-xs' : 'text-slate-600 hover:bg-slate-100'}"
         >
           ${kat}
         </button>
@@ -135,15 +156,15 @@ function renderKatalog() {
   if (sortOrder === 'desc') list.sort((a, b) => Number(b.harga) - Number(a.harga));
 
   document.getElementById('totalTampil').textContent = list.length;
-  const summaryParts = [];
-  if (activeTipe !== 'Semua') summaryParts.push(activeTipe);
-  if (activeKategori !== 'Semua') summaryParts.push(activeKategori);
-  document.getElementById('filterSummary').textContent = summaryParts.length ? `Filter: ${summaryParts.join(' • ')}` : '';
+  const parts = [];
+  if (activeTipe !== 'Semua') parts.push(activeTipe);
+  if (activeKategori !== 'Semua') parts.push(activeKategori);
+  document.getElementById('filterSummary').textContent = parts.length ? parts.join(' • ') : '';
 
   const grid = document.getElementById('katalogGrid');
   if (!list.length) {
-    grid.innerHTML = `<div class="col-span-full bg-white rounded-xl border border-slate-200 p-10 text-center text-sm text-slate-500">
-      Tidak ada sparepart atau layanan yang sesuai dengan filter.
+    grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+      Tidak ada sparepart atau jasa servis yang cocok.
     </div>`;
     return;
   }
@@ -154,43 +175,43 @@ function renderKatalog() {
     const habis = !isJasa && stok <= 0;
 
     return `
-      <article class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col">
-        <div class="relative aspect-square bg-slate-100">
+      <article class="product-card bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col">
+        <div class="relative aspect-square bg-slate-100 overflow-hidden">
           <img
-            src="${item.gambar || 'https://placehold.co/400x400/e2e8f0/475569?text=Foto+Produk'}"
+            src="${item.gambar || 'https://placehold.co/400x400/e2e8f0/475569?text=Sparepart'}"
             alt="${item.nama}"
             loading="lazy"
-            class="w-full h-full object-cover"
+            class="product-img w-full h-full object-cover transition-transform duration-300"
           />
           ${item.badge ? `
-            <span class="absolute top-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded ${isJasa ? 'bg-sky-600 text-white' : 'bg-emerald-500 text-slate-950'}">
+            <span class="absolute top-2.5 left-2.5 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow ${isJasa ? 'bg-sky-500 text-slate-950' : 'bg-emerald-400 text-slate-950'}">
               ${item.badge}
             </span>
           ` : ''}
         </div>
 
-        <div class="p-3 flex-1 flex flex-col justify-between">
+        <div class="p-3.5 flex-1 flex flex-col justify-between">
           <div>
-            <p class="text-[11px] font-medium text-slate-400">${item.kategori || 'Umum'}</p>
+            <span class="text-[11px] font-semibold text-slate-400">${item.kategori || 'Umum'}</span>
             <h3 class="text-sm font-bold text-slate-800 line-clamp-2 mt-0.5">${item.nama}</h3>
             <p class="text-xs text-slate-500 line-clamp-2 mt-1">${item.deskripsi || ''}</p>
           </div>
 
-          <div class="mt-3 pt-2 border-t border-slate-100">
-            <div class="flex items-end justify-between gap-1 mb-2">
+          <div class="mt-3 pt-2.5 border-t border-slate-100">
+            <div class="flex items-end justify-between gap-1 mb-2.5">
               <div>
                 ${isJasa ? '<span class="block text-[10px] text-slate-400">Estimasi biaya</span>' : ''}
-                <span class="text-sm font-extrabold text-emerald-600">${formatRupiah(item.harga)}</span>
+                <span class="text-sm font-black text-emerald-600">${formatRupiah(item.harga)}</span>
               </div>
-              <span class="text-[11px] ${habis ? 'text-red-600 font-bold' : 'text-slate-400'}">
-                ${isJasa ? 'Layanan' : (habis ? 'Habis' : `Stok: ${stok}`)}
+              <span class="text-[11px] ${habis ? 'text-red-600 font-bold' : 'text-slate-400 font-medium'}">
+                ${isJasa ? 'Servis' : (habis ? 'Habis' : `Stok: ${stok}`)}
               </span>
             </div>
 
             <button
               onclick="addToCart('${String(item.id).replace(/'/g, "\\'")}')"
               ${habis ? 'disabled' : ''}
-              class="w-full py-1.5 rounded-lg text-xs font-semibold transition ${habis ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : 'bg-slate-900 hover:bg-emerald-600 text-white'}"
+              class="w-full py-2 rounded-xl text-xs font-bold transition ${habis ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : 'bg-slate-900 hover:bg-gradient-to-r hover:from-emerald-600 hover:to-teal-600 text-white shadow-xs'}"
             >
               <i class="fa-solid ${isJasa ? 'fa-wrench' : 'fa-cart-plus'} mr-1"></i>
               ${isJasa ? 'Booking Servis' : 'Tambah'}
@@ -212,7 +233,7 @@ function addToCart(id) {
 
   if (existing) {
     if (!isJasa && existing.qty >= stok) {
-      alert(`Stok "${item.nama}" maksimal ${stok} unit.`);
+      showToast(`Stok "${item.nama}" maksimal ${stok} unit.`, 'error');
       return;
     }
     existing.qty += 1;
@@ -220,6 +241,7 @@ function addToCart(id) {
     cart.push({ ...item, qty: 1 });
   }
   renderCart();
+  showToast(`"${item.nama}" masuk keranjang.`);
 }
 
 function changeQty(id, delta) {
@@ -234,7 +256,7 @@ function changeQty(id, delta) {
   if (nextQty <= 0) {
     cart.splice(idx, 1);
   } else if (!isJasa && nextQty > stok) {
-    alert(`Stok tersedia hanya ${stok} unit.`);
+    showToast(`Stok tersedia hanya ${stok} unit.`, 'error');
     return;
   } else {
     item.qty = nextQty;
@@ -256,15 +278,15 @@ function renderCart() {
   }
 
   listEl.innerHTML = cart.map(c => `
-    <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-lg p-3">
+    <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl p-3">
       <div class="min-w-0 flex-1">
-        <p class="text-sm font-semibold text-slate-800 truncate">${c.nama}</p>
-        <p class="text-xs font-bold text-emerald-600">${formatRupiah(Number(c.harga) * c.qty)}</p>
+        <p class="text-sm font-bold text-slate-800 truncate">${c.nama}</p>
+        <p class="text-xs font-extrabold text-emerald-600">${formatRupiah(Number(c.harga) * c.qty)}</p>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button type="button" onclick="changeQty('${String(c.id).replace(/'/g, "\\'")}', -1)" class="w-7 h-7 rounded bg-slate-200 hover:bg-slate-300 font-bold text-xs">-</button>
-        <span class="text-sm font-semibold w-6 text-center">${c.qty}</span>
-        <button type="button" onclick="changeQty('${String(c.id).replace(/'/g, "\\'")}', 1)" class="w-7 h-7 rounded bg-slate-200 hover:bg-slate-300 font-bold text-xs">+</button>
+        <button type="button" onclick="changeQty('${String(c.id).replace(/'/g, "\\'")}', -1)" class="w-7 h-7 rounded-lg bg-slate-200 hover:bg-slate-300 font-bold text-xs">-</button>
+        <span class="text-sm font-bold w-6 text-center">${c.qty}</span>
+        <button type="button" onclick="changeQty('${String(c.id).replace(/'/g, "\\'")}', 1)" class="w-7 h-7 rounded-lg bg-slate-200 hover:bg-slate-300 font-bold text-xs">+</button>
       </div>
     </div>
   `).join('');
@@ -279,7 +301,7 @@ function toggleCart(open) {
 async function handleCheckout(e) {
   e.preventDefault();
   if (!cart.length) {
-    alert('Pilih minimal satu sparepart atau jasa servis.');
+    showToast('Pilih minimal satu item terlebih dahulu.', 'error');
     return;
   }
 
@@ -290,7 +312,7 @@ async function handleCheckout(e) {
 
   const btn = document.getElementById('submitOrderBtn');
   btn.disabled = true;
-  btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i> Memproses Pesanan...`;
+  btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i> Memproses...`;
 
   let orderId = 'ORD-PREVIEW';
   let totalFinal = cart.reduce((acc, c) => acc + (Number(c.harga) * c.qty), 0);
@@ -301,6 +323,7 @@ async function handleCheckout(e) {
       const response = await fetch(APPS_SCRIPT_URL, {
         method: 'POST',
         body: JSON.stringify({
+          action: 'checkout',
           nama,
           wa,
           metode,
@@ -309,25 +332,23 @@ async function handleCheckout(e) {
         })
       });
       const result = await response.json();
-      if (result.status !== 'success') {
-        throw new Error(result.message || 'Gagal mencatat pesanan.');
-      }
+      if (result.status !== 'success') throw new Error(result.message || 'Gagal mencatat pesanan.');
+
       orderId = result.id_order;
       totalFinal = result.total;
       ringkasan = result.ringkasan;
-      sessionStorage.removeItem('katalog_cache_v1');
+      sessionStorage.removeItem('katalog_cache_v2');
     }
 
     const pesan =
-      `Halo *${NAMA_TOKO}*, saya ingin konfirmasi pesanan/booking:\n\n` +
+      `Halo *${NAMA_TOKO}*, saya mau konfirmasi pesanan/booking:\n\n` +
       `*ID Order:* ${orderId}\n` +
       `*Nama:* ${nama}\n` +
       `*No. WA:* ${wa}\n` +
       `*Layanan:* ${metode}\n\n` +
-      `*Item / Jasa:*\n- ${ringkasan}\n\n` +
+      `*Detail Item / Servis:*\n- ${ringkasan}\n\n` +
       `*Estimasi Total:* ${formatRupiah(totalFinal)}\n` +
-      `*Catatan / Keluhan:* ${catatan || '-'}\n\n` +
-      `Mohon informasi ketersediaan/jadwal pengerjaannya. Terima kasih.`;
+      `*Catatan / Keluhan:* ${catatan || '-'}`;
 
     window.open(`https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(pesan)}`, '_blank');
 
@@ -336,14 +357,118 @@ async function handleCheckout(e) {
     document.getElementById('checkoutForm').reset();
     toggleCart(false);
     await fetchKatalog(true);
+    showToast(`Pesanan ${orderId} berhasil dicatat!`);
   } catch (err) {
-    alert('Error: ' + err.message);
+    showToast(err.message, 'error');
   } finally {
     btn.disabled = false;
     btn.innerHTML = `<i class="fa-brands fa-whatsapp text-base"></i> Simpan Pesanan & Kirim ke WA`;
   }
 }
 
-initWaConsultLink();
+// Fitur Hubungi Penjual & Cek Balasan
+function toggleMessageModal(open) {
+  const modal = document.getElementById('messageModal');
+  if (open) modal.classList.remove('hidden');
+  else modal.classList.add('hidden');
+}
+
+async function handleKirimPesan(e) {
+  e.preventDefault();
+  const nama = document.getElementById('pesanNama').value.trim();
+  const wa = document.getElementById('pesanWa').value.trim();
+  const subjek = document.getElementById('pesanSubjek').value.trim() || 'Konsultasi Produk & Servis';
+  const pesan = document.getElementById('pesanIsi').value.trim();
+
+  const btn = document.getElementById('btnKirimPesan');
+  btn.disabled = true;
+  btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i> Mengirim...`;
+
+  try {
+    if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.startsWith('MASUKKAN_URL')) {
+      throw new Error('Isi appsScriptUrl di config.js terlebih dahulu agar pesan tersimpan ke Google Sheets.');
+    }
+
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify({
+        action: 'kirim_pesan',
+        nama,
+        wa,
+        subjek,
+        pesan
+      })
+    });
+    const json = await res.json();
+    if (json.status !== 'success') throw new Error(json.message || 'Gagal mengirim pesan.');
+
+    document.getElementById('lastMessageIdInfo').textContent = `Terkirim! ID Pesan Anda: ${json.id_pesan} (simpan untuk cek balasan)`;
+    document.getElementById('cekPesanInput').value = json.id_pesan;
+    document.getElementById('pesanIsi').value = '';
+    showToast(`Pesan terkirim (${json.id_pesan})`);
+    await cekBalasanPesan();
+  } catch (err) {
+    showToast(err.message, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = `<i class="fa-solid fa-paper-plane mr-1"></i> Kirim Pesan`;
+  }
+}
+
+async function cekBalasanPesan() {
+  const q = document.getElementById('cekPesanInput').value.trim();
+  const box = document.getElementById('hasilBalasanList');
+
+  if (!q) {
+    box.innerHTML = `<p class="text-xs text-red-500">Masukkan ID Pesan atau No. WA terlebih dahulu.</p>`;
+    return;
+  }
+  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.startsWith('MASUKKAN_URL')) {
+    box.innerHTML = `<p class="text-xs text-amber-600">Atur appsScriptUrl di config.js untuk memuat data pesan.</p>`;
+    return;
+  }
+
+  box.innerHTML = `<p class="text-xs text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-1"></i> Mencari pesan...</p>`;
+
+  try {
+    const res = await fetch(`${APPS_SCRIPT_URL}?action=cek_pesan&q=${encodeURIComponent(q)}`);
+    const json = await res.json();
+    if (json.status !== 'success') throw new Error(json.message);
+
+    const list = json.data || [];
+    if (!list.length) {
+      box.innerHTML = `<div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-500">Pesan tidak ditemukan.</div>`;
+      return;
+    }
+
+    box.innerHTML = list.map(m => {
+      const sudahDibalas = Boolean(m.balasan_penjual && m.balasan_penjual.trim() !== '');
+      return `
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-slate-800">${m.id_pesan} • ${m.subjek}</span>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${sudahDibalas ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
+              ${sudahDibalas ? 'Sudah Dibalas' : 'Menunggu Balasan'}
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Dari: <strong>${m.nama_pengirim}</strong> (${m.tanggal})</p>
+          <p class="text-sm text-slate-700 bg-white p-2.5 rounded-lg border border-slate-100">${m.pesan}</p>
+          ${sudahDibalas ? `
+            <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-2.5">
+              <p class="text-[11px] font-bold text-emerald-800 mb-0.5">
+                <i class="fa-solid fa-reply mr-1"></i> Balasan Penjual (${m.tanggal_balas || 'Admin'}):
+              </p>
+              <p class="text-sm text-emerald-950">${m.balasan_penjual}</p>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }).join('');
+  } catch (err) {
+    box.innerHTML = `<p class="text-xs text-red-600">Error: ${err.message}</p>`;
+  }
+}
+
+initBranding();
 renderCart();
 fetchKatalog();
