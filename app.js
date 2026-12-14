@@ -1,8 +1,8 @@
 // ==========================================
 // KONFIGURASI UTAMA (GANTI SESUAI TOKO ANDA)
 // ==========================================
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwb_IKwkQ0bI-iTIzG1Sm3wxQ7Afi3WWgvD0T3VwnELckRgme-yNpiRbJdLTQXuF8VB/exec';
-const ADMIN_WA_NUMBER = '6281234567890'; // Format internasional tanpa '+' atau spasi
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby_T9TW5-OX1eA9XS4mK7N0H8lCNvAYbctWdSRpUUKWoltHhNLJK_JFqMMfS5VXJkg5/exec';
+const ADMIN_WA_NUMBER = '6281394119545'; // Format internasional tanpa '+' atau spasi
 const NAMA_TOKO = 'TechPart & Servis';
 
 const SAMPLE_DATA = [
