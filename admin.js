@@ -1,5 +1,5 @@
-const APPS_SCRIPT_URL = (typeof TOKO_CONFIG !== 'undefined' && TOKO_CONFIG.appsScriptUrl) || '';
-const ADMIN_WA_NUMBER = (typeof TOKO_CONFIG !== 'undefined' && TOKO_CONFIG.adminWa) || '6281234567890';
+const APPS_SCRIPT_URL = (typeof TOKO_CONFIG !== 'undefined' && TOKO_CONFIG.appsScriptUrl) || 'https://script.google.com/macros/s/AKfycbyuY6LZtKwVD4XdKIRBhWsQoDKyTg2-wGjslSQSfnwgPCDks2tUbwetqNlroKcOmW4S/exec';
+const ADMIN_WA_NUMBER = (typeof TOKO_CONFIG !== 'undefined' && TOKO_CONFIG.adminWa) || '6281394119545';
 
 let adminPin = sessionStorage.getItem('admin_pin_session') || '';
 let adminState = { katalog: [], pesanan: [], pesan: [] };
