@@ -1,6 +1,6 @@
-const APPS_SCRIPT_URL = (typeof TOKO_CONFIG !== 'undefined' && TOKO_CONFIG.appsScriptUrl) || '';
-const ADMIN_WA_NUMBER = (typeof TOKO_CONFIG !== 'undefined' && TOKO_CONFIG.adminWa) || '6281234567890';
-const NAMA_TOKO = (typeof TOKO_CONFIG !== 'undefined' && TOKO_CONFIG.namaToko) || 'TechPart & Servis';
+const APPS_SCRIPT_URL = (typeof TOKO_CONFIG !== 'undefined' && TOKO_CONFIG.appsScriptUrl) || 'https://script.google.com/macros/s/AKfycbyuY6LZtKwVD4XdKIRBhWsQoDKyTg2-wGjslSQSfnwgPCDks2tUbwetqNlroKcOmW4S/exec';
+const ADMIN_WA_NUMBER = (typeof TOKO_CONFIG !== 'undefined' && TOKO_CONFIG.adminWa) || '6281394119545';
+const NAMA_TOKO = (typeof TOKO_CONFIG !== 'undefined' && TOKO_CONFIG.namaToko) || 'TOKO SERVIS CENTER';
 
 const SAMPLE_DATA = [
   { id: 'SPR-001', nama: 'SSD NVMe 512GB Gen3', kategori: 'Storage & RAM', tipe: 'Produk', harga: 585000, stok: 7, gambar: 'https://placehold.co/400x400/0f172a/34d399?text=SSD+NVMe+512GB', deskripsi: 'Kecepatan baca tinggi untuk upgrade laptop harian maupun kerja berat.', badge: 'Terlaris' },
