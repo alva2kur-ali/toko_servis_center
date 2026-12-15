@@ -76,7 +76,7 @@ async function fetchKatalog(forceRefresh = false) {
   }
 
   try {
-    const res = await fetch(`${https://script.google.com/macros/s/AKfycbwo1KHG-jTmvAU5WEHlCNk2cjOxQbZNfVSVCDu417w1i8-g9mS6dR4JJ1rykuy7aYJ1/exec}?action=katalog`);
+    const res = await fetch(`${APPS_SCRIPT_URL}?action=katalog`);
     const json = await res.json();
     if (json.status !== 'success') throw new Error(json.message || 'Gagal memuat katalog.');
     katalogData = json.data || [];
@@ -88,7 +88,6 @@ async function fetchKatalog(forceRefresh = false) {
       Gagal mengambil data dari Google Apps Script: ${err.message}
     </div>`;
   }
-}
 
 function selectTipe(tipe) {
   activeTipe = tipe;
