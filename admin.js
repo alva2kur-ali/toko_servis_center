@@ -1,4 +1,4 @@
-const APPS_SCRIPT_URL = (typeof TOKO_CONFIG !== 'undefined' && TOKO_CONFIG.appsScriptUrl) || 'https://script.google.com/macros/s/AKfycbyuY6LZtKwVD4XdKIRBhWsQoDKyTg2-wGjslSQSfnwgPCDks2tUbwetqNlroKcOmW4S/exec';
+const APPS_SCRIPT_URL = (typeof TOKO_CONFIG !== 'undefined' && TOKO_CONFIG.appsScriptUrl) || 'https://script.google.com/macros/s/AKfycbzBChC7hPC6OCQPEDbnAreVXEEE78hXT9aFd9R3ZS07aIZRqtjut1l8_VUDz7th-WLw/exec';
 const ADMIN_WA_NUMBER = (typeof TOKO_CONFIG !== 'undefined' && TOKO_CONFIG.adminWa) || '6281394119545';
 
 let adminPin = sessionStorage.getItem('admin_pin_session') || '';
