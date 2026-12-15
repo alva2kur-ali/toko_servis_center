@@ -1,4 +1,4 @@
-const APPS_SCRIPT_URL = (typeof TOKO_CONFIG !== 'undefined' && TOKO_CONFIG.appsScriptUrl) || 'https://script.google.com/macros/s/AKfycbzBChC7hPC6OCQPEDbnAreVXEEE78hXT9aFd9R3ZS07aIZRqtjut1l8_VUDz7th-WLw/exec';
+const APPS_SCRIPT_URL = (typeof TOKO_CONFIG !== 'undefined' && TOKO_CONFIG.appsScriptUrl) || 'https://script.google.com/macros/s/AKfycbwo1KHG-jTmvAU5WEHlCNk2cjOxQbZNfVSVCDu417w1i8-g9mS6dR4JJ1rykuy7aYJ1/exec';
 const ADMIN_WA_NUMBER = (typeof TOKO_CONFIG !== 'undefined' && TOKO_CONFIG.adminWa) || '6281394119545';
 
 let adminPin = sessionStorage.getItem('admin_pin_session') || '';
@@ -29,7 +29,7 @@ async function handlePinLogin(e) {
   const pinVal = document.getElementById('pinInput').value.trim();
   if (!pinVal) return;
 
-  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.startsWith('https://script.google.com/macros/s/AKfycbzBChC7hPC6OCQPEDbnAreVXEEE78hXT9aFd9R3ZS07aIZRqtjut1l8_VUDz7th-WLw/exec')) {
+  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.startsWith('https://script.google.com/macros/s/AKfycbwo1KHG-jTmvAU5WEHlCNk2cjOxQbZNfVSVCDu417w1i8-g9mS6dR4JJ1rykuy7aYJ1/exec')) {
     showAdminToast('Isi appsScriptUrl di config.js terlebih dahulu.', 'error');
     return;
   }
@@ -455,7 +455,7 @@ function cetakNotaByOrderId(orderId) {
 
 async function updateOrderStatus(idOrder, status) {
   try {
-    const res = await fetch(APPS_SCRIPT_URL, {
+    const res = await fetch(https://script.google.com/macros/s/AKfycbwo1KHG-jTmvAU5WEHlCNk2cjOxQbZNfVSVCDu417w1i8-g9mS6dR4JJ1rykuy7aYJ1/exec, {
       method: 'POST',
       body: JSON.stringify({
         action: 'admin',
@@ -476,7 +476,7 @@ async function updateOrderStatus(idOrder, status) {
 }
 
 // Otomatis masuk jika PIN sudah tersimpan di sesi tab saat ini
-if (adminPin && APPS_SCRIPT_URL && !APPS_SCRIPT_URL.startsWith('https://script.google.com/macros/s/AKfycbzBChC7hPC6OCQPEDbnAreVXEEE78hXT9aFd9R3ZS07aIZRqtjut1l8_VUDz7th-WLw/exec')) {
+if (adminPin && APPS_SCRIPT_URL && !APPS_SCRIPT_URL.startsWith('https://script.google.com/macros/s/AKfycbwo1KHG-jTmvAU5WEHlCNk2cjOxQbZNfVSVCDu417w1i8-g9mS6dR4JJ1rykuy7aYJ1/exec')) {
   document.getElementById('pinInput').value = adminPin;
   handlePinLogin(new Event('submit'));
 }
