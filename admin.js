@@ -476,7 +476,7 @@ async function updateOrderStatus(idOrder, status) {
 }
 
 // Otomatis masuk jika PIN sudah tersimpan di sesi tab saat ini
-if (adminPin && APPS_SCRIPT_URL && !APPS_SCRIPT_URL.startsWith('MASUKKAN_URL')) {
+if (adminPin && APPS_SCRIPT_URL && !APPS_SCRIPT_URL.startsWith('https://script.google.com/macros/s/AKfycbzBChC7hPC6OCQPEDbnAreVXEEE78hXT9aFd9R3ZS07aIZRqtjut1l8_VUDz7th-WLw/exec')) {
   document.getElementById('pinInput').value = adminPin;
   handlePinLogin(new Event('submit'));
 }
