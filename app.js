@@ -412,7 +412,7 @@ async function handleKirimPesan(e) {
       throw new Error('Isi appsScriptUrl di config.js terlebih dahulu agar pesan tersimpan ke Google Sheets.');
     }
 
-    const res = await fetch(https://script.google.com/macros/s/AKfycbyuY6LZtKwVD4XdKIRBhWsQoDKyTg2-wGjslSQSfnwgPCDks2tUbwetqNlroKcOmW4S/exec, {
+    const res = await fetch(https://script.google.com/macros/s/AKfycbzBChC7hPC6OCQPEDbnAreVXEEE78hXT9aFd9R3ZS07aIZRqtjut1l8_VUDz7th-WLw/exec, {
       method: 'POST',
       body: JSON.stringify({
         action: 'kirim_pesan',
