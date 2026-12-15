@@ -317,7 +317,30 @@ async function handleCheckout(e) {
   let orderId = 'ORD-PREVIEW';
   let totalFinal = cart.reduce((acc, c) => acc + (Number(c.harga) * c.qty), 0);
   let ringkasan = cart.map(c => `${c.nama} (${c.qty}x)`).join('\n- ');
+const dataNotaTerakhir = {
+      id_order: orderId,
+      tanggal: result.tanggal || new Date().toLocaleString('id-ID'),
+      nama_pelanggan: nama,
+      no_wa: wa,
+      tipe_layanan: metode,
+      detail_item: `- ${ringkasan}`,
+      total_estimasi: totalFinal,
+      keluhan_catatan: catatan || '-',
+      status: 'Menunggu Konfirmasi'
+    };
 
+    window.open(`https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(pesan)}`, '_blank');
+
+    cart = [];
+    renderCart();
+    document.getElementById('checkoutForm').reset();
+    toggleCart(false);
+    await fetchKatalog(true);
+    showToast(`Pesanan ${orderId} berhasil dicatat!`);
+
+    if (typeof bukaCetakNota === 'function') {
+      bukaCetakNota(dataNotaTerakhir, 'a4');
+    }
   try {
     if (APPS_SCRIPT_URL && !APPS_SCRIPT_URL.startsWith('MASUKKAN_URL')) {
       const response = await fetch(APPS_SCRIPT_URL, {
@@ -385,7 +408,7 @@ async function handleKirimPesan(e) {
   btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i> Mengirim...`;
 
   try {
-    if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.startsWith('MASUKKAN_URL')) {
+    if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.startsWith('https://script.google.com/macros/s/AKfycbyuY6LZtKwVD4XdKIRBhWsQoDKyTg2-wGjslSQSfnwgPCDks2tUbwetqNlroKcOmW4S/exec')) {
       throw new Error('Isi appsScriptUrl di config.js terlebih dahulu agar pesan tersimpan ke Google Sheets.');
     }
 
