@@ -4,6 +4,10 @@ const ADMIN_WA_NUMBER = (typeof TOKO_CONFIG !== 'undefined' && TOKO_CONFIG.admin
 let adminPin = sessionStorage.getItem('admin_pin_session') || '';
 let adminState = { katalog: [], pesanan: [], pesan: [] };
 
+function isValidScriptUrl(url) {
+  return Boolean(url && String(url).trim().startsWith('https://script.google.com/'));
+}
+
 function formatRupiah(num) {
   return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
 }
@@ -29,8 +33,8 @@ async function handlePinLogin(e) {
   const pinVal = document.getElementById('pinInput').value.trim();
   if (!pinVal) return;
 
-  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.startsWith('https://script.google.com/macros/s/AKfycbwo1KHG-jTmvAU5WEHlCNk2cjOxQbZNfVSVCDu417w1i8-g9mS6dR4JJ1rykuy7aYJ1/exec')) {
-    showAdminToast('Isi appsScriptUrl di config.js terlebih dahulu.', 'error');
+  if (!isValidScriptUrl(APPS_SCRIPT_URL)) {
+    showAdminToast('Isi appsScriptUrl yang valid di config.js terlebih dahulu.', 'error');
     return;
   }
 
@@ -170,6 +174,16 @@ function handleTipeChange() {
   }
 }
 
+function setSaveButtonLabel(text) {
+  const labelEl = document.getElementById('saveKatalogLabel');
+  if (labelEl) {
+    labelEl.textContent = text;
+  } else {
+    const btn = document.getElementById('saveKatalogBtn');
+    if (btn) btn.textContent = text;
+  }
+}
+
 // =========================================================
 // KELOLA KATALOG (TAMBAH / EDIT / HAPUS)
 // =========================================================
@@ -225,6 +239,7 @@ function startEditItem(id) {
   document.getElementById('itemBadge').value = item.badge || '';
   document.getElementById('itemGambar').value = item.gambar || '';
   document.getElementById('itemDeskripsi').value = item.deskripsi || '';
+  setSaveButtonLabel('Update Item');
   switchAdminTab('katalog');
 }
 
@@ -236,16 +251,9 @@ function resetKatalogForm() {
   document.getElementById('itemTipe').value = 'Produk';
   document.getElementById('itemStok').value = '5';
   setSelectedKategoriValue('Storage & RAM');
+  setSaveButtonLabel('Simpan Item');
 }
 
-function setSaveButtonLabel(text) {
-  const labelEl = document.getElementById('saveKatalogLabel');
-  if (labelEl) {
-    labelEl.textContent = text;
-  } else {
-    document.getElementById('saveKatalogBtn').textContent = text;
-  }
-}
 async function handleSaveKatalog(e) {
   e.preventDefault();
   const mode = document.getElementById('editMode').value;
@@ -270,7 +278,7 @@ async function handleSaveKatalog(e) {
 
   const btn = document.getElementById('saveKatalogBtn');
   btn.disabled = true;
-  btn.textContent = 'Menyimpan...';
+  setSaveButtonLabel(mode === 'edit' ? 'Mengupdate...' : 'Menyimpan...');
 
   try {
     const res = await fetch(APPS_SCRIPT_URL, {
@@ -293,7 +301,7 @@ async function handleSaveKatalog(e) {
     showAdminToast(err.message, 'error');
   } finally {
     btn.disabled = false;
-    btn.textContent = 'Simpan Item';
+    setSaveButtonLabel(document.getElementById('editMode').value === 'edit' ? 'Update Item' : 'Simpan Item');
   }
 }
 
@@ -455,7 +463,7 @@ function cetakNotaByOrderId(orderId) {
 
 async function updateOrderStatus(idOrder, status) {
   try {
-    const res = await fetch(https://script.google.com/macros/s/AKfycbwo1KHG-jTmvAU5WEHlCNk2cjOxQbZNfVSVCDu417w1i8-g9mS6dR4JJ1rykuy7aYJ1/exec, {
+    const res = await fetch(APPS_SCRIPT_URL, {
       method: 'POST',
       body: JSON.stringify({
         action: 'admin',
@@ -476,7 +484,7 @@ async function updateOrderStatus(idOrder, status) {
 }
 
 // Otomatis masuk jika PIN sudah tersimpan di sesi tab saat ini
-if (adminPin && APPS_SCRIPT_URL && !APPS_SCRIPT_URL.startsWith('https://script.google.com/macros/s/AKfycbwo1KHG-jTmvAU5WEHlCNk2cjOxQbZNfVSVCDu417w1i8-g9mS6dR4JJ1rykuy7aYJ1/exec')) {
+if (adminPin && isValidScriptUrl(APPS_SCRIPT_URL)) {
   document.getElementById('pinInput').value = adminPin;
   handlePinLogin(new Event('submit'));
 }
