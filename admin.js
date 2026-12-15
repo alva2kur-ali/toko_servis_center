@@ -468,4 +468,48 @@ function cetakNotaByOrderId(orderId) {
   if (typeof bukaCetakNota === 'function') {
     bukaCetakNota(order, 'a4');
   }
+  function handleKategoriRadioChange() {
+  const checked = document.querySelector('input[name="itemKategoriRadio"]:checked');
+  const customInput = document.getElementById('itemKategoriCustom');
+  if (!checked || !customInput) return;
+
+  if (checked.value === '__LAINNYA__') {
+    customInput.classList.remove('hidden');
+    customInput.required = true;
+    customInput.focus();
+  } else {
+    customInput.classList.add('hidden');
+    customInput.required = false;
+    customInput.value = '';
+  }
+}
+
+function getSelectedKategoriValue() {
+  const checked = document.querySelector('input[name="itemKategoriRadio"]:checked');
+  if (!checked) return '';
+  if (checked.value === '__LAINNYA__') {
+    return document.getElementById('itemKategoriCustom').value.trim();
+  }
+  return checked.value;
+}
+
+function setSelectedKategoriValue(kategoriVal) {
+  const radios = Array.from(document.querySelectorAll('input[name="itemKategoriRadio"]'));
+  const customInput = document.getElementById('itemKategoriCustom');
+  const cleanVal = String(kategoriVal || '').trim();
+
+  const matched = radios.find(r => r.value !== '__LAINNYA__' && r.value.toLowerCase() === cleanVal.toLowerCase());
+  if (matched) {
+    matched.checked = true;
+    customInput.classList.add('hidden');
+    customInput.required = false;
+    customInput.value = '';
+  } else {
+    const otherRadio = radios.find(r => r.value === '__LAINNYA__');
+    if (otherRadio) otherRadio.checked = true;
+    customInput.classList.remove('hidden');
+    customInput.required = true;
+    customInput.value = cleanVal;
+  }
+}
 }
