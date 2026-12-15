@@ -29,7 +29,7 @@ async function handlePinLogin(e) {
   const pinVal = document.getElementById('pinInput').value.trim();
   if (!pinVal) return;
 
-  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.startsWith('MASUKKAN_URL')) {
+  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.startsWith('https://script.google.com/macros/s/AKfycbzBChC7hPC6OCQPEDbnAreVXEEE78hXT9aFd9R3ZS07aIZRqtjut1l8_VUDz7th-WLw/exec')) {
     showAdminToast('Isi appsScriptUrl di config.js terlebih dahulu.', 'error');
     return;
   }
