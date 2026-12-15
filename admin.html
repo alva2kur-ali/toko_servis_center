@@ -199,14 +199,27 @@
               <textarea id="itemDeskripsi" rows="2" placeholder="Spesifikasi singkat atau detail layanan..." class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-500"></textarea>
             </div>
 
-            <div class="flex gap-2 pt-1">
-              <button id="saveKatalogBtn" type="submit" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-2.5 rounded-xl text-sm transition">
-                Simpan Item
-              </button>
-              <button type="button" onclick="resetKatalogForm()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-600 hover:bg-slate-50">
-                Batal
-              </button>
-            </div>
+          <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
+  <button
+    id="saveKatalogBtn"
+    type="submit"
+    class="flex-1 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 disabled:opacity-50 text-white font-extrabold py-2.5 px-4 rounded-xl text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
+  >
+    <i class="fa-solid fa-floppy-disk"></i>
+    <span id="saveKatalogLabel">Simpan Item</span>
+  </button>
+
+  <button
+    id="cancelEditBtn"
+    type="button"
+    onclick="resetKatalogForm()"
+    class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-700 transition flex items-center gap-1.5 cursor-pointer"
+  >
+    <i class="fa-solid fa-rotate-left"></i>
+    <span>Batal / Reset</span>
+  </button>
+</div>
+          
           </form>
         </div>
 
