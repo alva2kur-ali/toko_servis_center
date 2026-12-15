@@ -125,9 +125,46 @@
 
             <div class="grid grid-cols-2 gap-2.5">
               <div>
-                <label class="block text-xs font-bold text-slate-600 mb-1">Kategori *</label>
-                <input type="text" id="itemKategori" required placeholder="Storage & RAM / Servis Laptop" class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2" />
-              </div>
+  <label class="block text-xs font-bold text-slate-600 mb-1.5">Kategori *</label>
+  <div id="kategoriRadioGroup" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+    <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-emerald-50/70 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer transition">
+      <input type="radio" name="itemKategoriRadio" value="Storage & RAM" onchange="handleKategoriRadioChange()" class="accent-emerald-600" checked />
+      <span>Storage &amp; RAM</span>
+    </label>
+
+    <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-emerald-50/70 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer transition">
+      <input type="radio" name="itemKategoriRadio" value="Sparepart Laptop" onchange="handleKategoriRadioChange()" class="accent-emerald-600" />
+      <span>Sparepart Laptop</span>
+    </label>
+
+    <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-emerald-50/70 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer transition">
+      <input type="radio" name="itemKategoriRadio" value="Sparepart Printer" onchange="handleKategoriRadioChange()" class="accent-emerald-600" />
+      <span>Sparepart Printer</span>
+    </label>
+
+    <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-emerald-50/70 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer transition">
+      <input type="radio" name="itemKategoriRadio" value="Servis Laptop" onchange="handleKategoriRadioChange()" class="accent-emerald-600" />
+      <span>Servis Laptop</span>
+    </label>
+
+    <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-emerald-50/70 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer transition">
+      <input type="radio" name="itemKategoriRadio" value="Servis Printer" onchange="handleKategoriRadioChange()" class="accent-emerald-600" />
+      <span>Servis Printer</span>
+    </label>
+
+    <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-emerald-50/70 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer transition">
+      <input type="radio" name="itemKategoriRadio" value="__LAINNYA__" onchange="handleKategoriRadioChange()" class="accent-emerald-600" />
+      <span>Kategori Lainnya</span>
+    </label>
+  </div>
+
+  <input
+    type="text"
+    id="itemKategoriCustom"
+    placeholder="Ketik nama kategori baru..."
+    class="hidden mt-2 w-full text-sm border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-500"
+  />
+</div>
               <div>
                 <label class="block text-xs font-bold text-slate-600 mb-1">Tipe *</label>
                 <select id="itemTipe" class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2 bg-white">
