@@ -6,6 +6,14 @@
   <title>Panel Admin — TechPart & Servis</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    .kat-radio-card:has(input:checked) {
+      background-color: #ecfdf5;
+      border-color: #10b981;
+      color: #065f46;
+      box-shadow: 0 1px 2px rgba(16, 185, 129, 0.15);
+    }
+  </style>
 </head>
 <body class="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 text-slate-800 antialiased">
 
@@ -31,7 +39,7 @@
           placeholder="Masukkan PIN Unik Admin"
           class="w-full text-center tracking-widest text-base font-bold border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
         />
-        <button id="pinSubmitBtn" type="submit" class="w-full bg-slate-900 hover:bg-emerald-600 text-white font-extrabold py-2.5 rounded-xl text-sm transition">
+        <button id="pinSubmitBtn" type="submit" class="w-full bg-slate-900 hover:bg-emerald-600 text-white font-extrabold py-2.5 rounded-xl text-sm transition cursor-pointer">
           Masuk Panel Admin
         </button>
       </form>
@@ -59,13 +67,13 @@
         </div>
 
         <div class="flex items-center gap-2">
-          <button type="button" onclick="loadAdminData()" class="bg-slate-800 hover:bg-slate-700 text-xs font-semibold px-3 py-2 rounded-xl transition">
+          <button type="button" onclick="loadAdminData()" class="bg-slate-800 hover:bg-slate-700 text-xs font-semibold px-3 py-2 rounded-xl transition cursor-pointer">
             <i class="fa-solid fa-rotate mr-1"></i> Sync Data
           </button>
           <a href="index.html" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold px-3 py-2 rounded-xl transition">
             Lihat Toko
           </a>
-          <button type="button" onclick="logoutAdmin()" class="bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/30 text-xs font-semibold px-3 py-2 rounded-xl transition">
+          <button type="button" onclick="logoutAdmin()" class="bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/30 text-xs font-semibold px-3 py-2 rounded-xl transition cursor-pointer">
             Keluar
           </button>
         </div>
@@ -91,13 +99,13 @@
 
       <!-- Navigasi Tab Admin -->
       <div class="flex flex-wrap gap-2">
-        <button type="button" data-tab="katalog" onclick="switchAdminTab('katalog')" class="admin-tab px-4 py-2 rounded-xl text-sm font-bold bg-slate-900 text-emerald-300 shadow-xs">
+        <button type="button" data-tab="katalog" onclick="switchAdminTab('katalog')" class="admin-tab px-4 py-2 rounded-xl text-sm font-bold bg-slate-900 text-emerald-300 shadow-xs cursor-pointer">
           <i class="fa-solid fa-boxes-stacked mr-1.5"></i> Input &amp; Kelola Barang/Jasa
         </button>
-        <button type="button" data-tab="pesan" onclick="switchAdminTab('pesan')" class="admin-tab px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-slate-50 border border-slate-200">
+        <button type="button" data-tab="pesan" onclick="switchAdminTab('pesan')" class="admin-tab px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 cursor-pointer">
           <i class="fa-solid fa-envelope mr-1.5"></i> Pesan Pembeli &amp; Balas
         </button>
-        <button type="button" data-tab="pesanan" onclick="switchAdminTab('pesanan')" class="admin-tab px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-slate-50 border border-slate-200">
+        <button type="button" data-tab="pesanan" onclick="switchAdminTab('pesanan')" class="admin-tab px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 cursor-pointer">
           <i class="fa-solid fa-clipboard-list mr-1.5"></i> Daftar Pesanan / Servis
         </button>
       </div>
@@ -134,32 +142,32 @@
             <div>
               <span class="block text-xs font-bold text-slate-600 mb-1.5">Kategori *</span>
               <div id="kategoriRadioGroup" class="grid grid-cols-2 gap-2">
-                <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-emerald-50/70 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer transition">
+                <label class="kat-radio-card flex items-center gap-2 text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-emerald-50/70 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer transition">
                   <input type="radio" name="itemKategoriRadio" value="Storage & RAM" onchange="handleKategoriRadioChange()" class="accent-emerald-600 shrink-0" checked />
                   <span class="truncate">Storage &amp; RAM</span>
                 </label>
 
-                <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-emerald-50/70 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer transition">
+                <label class="kat-radio-card flex items-center gap-2 text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-emerald-50/70 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer transition">
                   <input type="radio" name="itemKategoriRadio" value="Sparepart Laptop" onchange="handleKategoriRadioChange()" class="accent-emerald-600 shrink-0" />
                   <span class="truncate">Sparepart Laptop</span>
                 </label>
 
-                <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-emerald-50/70 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer transition">
+                <label class="kat-radio-card flex items-center gap-2 text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-emerald-50/70 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer transition">
                   <input type="radio" name="itemKategoriRadio" value="Sparepart Printer" onchange="handleKategoriRadioChange()" class="accent-emerald-600 shrink-0" />
                   <span class="truncate">Sparepart Printer</span>
                 </label>
 
-                <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-emerald-50/70 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer transition">
+                <label class="kat-radio-card flex items-center gap-2 text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-emerald-50/70 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer transition">
                   <input type="radio" name="itemKategoriRadio" value="Servis Laptop" onchange="handleKategoriRadioChange()" class="accent-emerald-600 shrink-0" />
                   <span class="truncate">Servis Laptop</span>
                 </label>
 
-                <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-emerald-50/70 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer transition">
+                <label class="kat-radio-card flex items-center gap-2 text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-emerald-50/70 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer transition">
                   <input type="radio" name="itemKategoriRadio" value="Servis Printer" onchange="handleKategoriRadioChange()" class="accent-emerald-600 shrink-0" />
                   <span class="truncate">Servis Printer</span>
                 </label>
 
-                <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-emerald-50/70 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer transition">
+                <label class="kat-radio-card flex items-center gap-2 text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-emerald-50/70 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer transition">
                   <input type="radio" name="itemKategoriRadio" value="__LAINNYA__" onchange="handleKategoriRadioChange()" class="accent-emerald-600 shrink-0" />
                   <span class="truncate">Kategori Lainnya</span>
                 </label>
@@ -199,27 +207,26 @@
               <textarea id="itemDeskripsi" rows="2" placeholder="Spesifikasi singkat atau detail layanan..." class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-500"></textarea>
             </div>
 
-          <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
-  <button
-    id="saveKatalogBtn"
-    type="submit"
-    class="flex-1 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 disabled:opacity-50 text-white font-extrabold py-2.5 px-4 rounded-xl text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
-  >
-    <i class="fa-solid fa-floppy-disk"></i>
-    <span id="saveKatalogLabel">Simpan Item</span>
-  </button>
+            <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
+              <button
+                id="saveKatalogBtn"
+                type="submit"
+                class="flex-1 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 disabled:opacity-50 text-white font-extrabold py-2.5 px-4 rounded-xl text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <i class="fa-solid fa-floppy-disk"></i>
+                <span id="saveKatalogLabel">Simpan Item</span>
+              </button>
 
-  <button
-    id="cancelEditBtn"
-    type="button"
-    onclick="resetKatalogForm()"
-    class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-700 transition flex items-center gap-1.5 cursor-pointer"
-  >
-    <i class="fa-solid fa-rotate-left"></i>
-    <span>Batal / Reset</span>
-  </button>
-</div>
-          
+              <button
+                id="cancelEditBtn"
+                type="button"
+                onclick="resetKatalogForm()"
+                class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-700 transition flex items-center gap-1.5 cursor-pointer"
+              >
+                <i class="fa-solid fa-rotate-left"></i>
+                <span>Batal / Reset</span>
+              </button>
+            </div>
           </form>
         </div>
 
