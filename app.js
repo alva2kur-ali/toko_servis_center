@@ -57,7 +57,7 @@ async function fetchKatalog(forceRefresh = false) {
     `<div class="bg-white rounded-2xl border border-slate-200 p-3 h-72 animate-pulse"></div>`
   ).join('');
 
-  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.startsWith('MASUKKAN_URL')) {
+  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.startsWith('https://script.google.com/macros/s/AKfycbyuY6LZtKwVD4XdKIRBhWsQoDKyTg2-wGjslSQSfnwgPCDks2tUbwetqNlroKcOmW4S/exec')) {
     katalogData = SAMPLE_DATA;
     renderKategoriList();
     renderKatalog();
@@ -76,7 +76,7 @@ async function fetchKatalog(forceRefresh = false) {
   }
 
   try {
-    const res = await fetch(`${APPS_SCRIPT_URL}?action=katalog`);
+    const res = await fetch(`${https://script.google.com/macros/s/AKfycbyuY6LZtKwVD4XdKIRBhWsQoDKyTg2-wGjslSQSfnwgPCDks2tUbwetqNlroKcOmW4S/exec}?action=katalog`);
     const json = await res.json();
     if (json.status !== 'success') throw new Error(json.message || 'Gagal memuat katalog.');
     katalogData = json.data || [];
@@ -342,7 +342,7 @@ const dataNotaTerakhir = {
       bukaCetakNota(dataNotaTerakhir, 'a4');
     }
   try {
-    if (APPS_SCRIPT_URL && !APPS_SCRIPT_URL.startsWith('MASUKKAN_URL')) {
+    if (APPS_SCRIPT_URL && !APPS_SCRIPT_URL.startsWith('https://script.google.com/macros/s/AKfycbyuY6LZtKwVD4XdKIRBhWsQoDKyTg2-wGjslSQSfnwgPCDks2tUbwetqNlroKcOmW4S/exec')) {
       const response = await fetch(APPS_SCRIPT_URL, {
         method: 'POST',
         body: JSON.stringify({
@@ -412,7 +412,7 @@ async function handleKirimPesan(e) {
       throw new Error('Isi appsScriptUrl di config.js terlebih dahulu agar pesan tersimpan ke Google Sheets.');
     }
 
-    const res = await fetch(APPS_SCRIPT_URL, {
+    const res = await fetch(https://script.google.com/macros/s/AKfycbyuY6LZtKwVD4XdKIRBhWsQoDKyTg2-wGjslSQSfnwgPCDks2tUbwetqNlroKcOmW4S/exec, {
       method: 'POST',
       body: JSON.stringify({
         action: 'kirim_pesan',
@@ -446,7 +446,7 @@ async function cekBalasanPesan() {
     box.innerHTML = `<p class="text-xs text-red-500">Masukkan ID Pesan atau No. WA terlebih dahulu.</p>`;
     return;
   }
-  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.startsWith('MASUKKAN_URL')) {
+  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.startsWith('https://script.google.com/macros/s/AKfycbyuY6LZtKwVD4XdKIRBhWsQoDKyTg2-wGjslSQSfnwgPCDks2tUbwetqNlroKcOmW4S/exec')) {
     box.innerHTML = `<p class="text-xs text-amber-600">Atur appsScriptUrl di config.js untuk memuat data pesan.</p>`;
     return;
   }
