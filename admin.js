@@ -238,6 +238,14 @@ function resetKatalogForm() {
   setSelectedKategoriValue('Storage & RAM');
 }
 
+function setSaveButtonLabel(text) {
+  const labelEl = document.getElementById('saveKatalogLabel');
+  if (labelEl) {
+    labelEl.textContent = text;
+  } else {
+    document.getElementById('saveKatalogBtn').textContent = text;
+  }
+}
 async function handleSaveKatalog(e) {
   e.preventDefault();
   const mode = document.getElementById('editMode').value;
