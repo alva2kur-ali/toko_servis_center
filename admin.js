@@ -371,3 +371,52 @@ if (adminPin && APPS_SCRIPT_URL && !APPS_SCRIPT_URL.startsWith('MASUKKAN_URL')) 
   document.getElementById('pinInput').value = adminPin;
   handlePinLogin(new Event('submit'));
 }
+function renderAdminPesananTable() {
+  const tbody = document.getElementById('adminPesananBody');
+  const list = adminState.pesanan || [];
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400">Belum ada pesanan masuk.</td></tr>`;
+    return;
+  }
+
+  const statuses = ['Menunggu Konfirmasi', 'Sedang Diproses / Dicek', 'Selesai', 'Dibatalkan'];
+  tbody.innerHTML = list.map(o => {
+    const safeOrderId = String(o.id_order).replace(/'/g, "\\'");
+    return `
+      <tr class="hover:bg-slate-50 align-top">
+        <td class="py-3 pr-3">
+          <div class="font-mono text-xs font-bold text-slate-800">${o.id_order}</div>
+          <div class="text-[11px] text-slate-400">${o.tanggal}</div>
+          <button type="button" onclick="cetakNotaByOrderId('${safeOrderId}')" class="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold bg-slate-900 hover:bg-emerald-600 text-white px-2.5 py-1 rounded-lg transition">
+            <i class="fa-solid fa-print"></i> Cetak Nota
+          </button>
+        </td>
+        <td class="py-3 pr-3">
+          <div class="font-bold text-slate-800">${o.nama_pelanggan}</div>
+          <div class="text-xs text-slate-500">${o.no_wa} • ${o.tipe_layanan}</div>
+        </td>
+        <td class="py-3 pr-3">
+          <div class="text-xs font-semibold text-slate-700">${o.detail_item}</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Catatan: ${o.keluhan_catatan || '-'}</div>
+        </td>
+        <td class="py-3 pr-3 font-extrabold text-emerald-600 whitespace-nowrap">${formatRupiah(o.total_estimasi)}</td>
+        <td class="py-3">
+          <select onchange="updateOrderStatus('${safeOrderId}', this.value)" class="text-xs font-bold border border-slate-300 rounded-xl px-2.5 py-1.5 bg-white">
+            ${statuses.map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+          </select>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function cetakNotaByOrderId(orderId) {
+  const order = (adminState.pesanan || []).find(o => String(o.id_order) === String(orderId));
+  if (!order) {
+    showAdminToast('Data pesanan tidak ditemukan.', 'error');
+    return;
+  }
+  if (typeof bukaCetakNota === 'function') {
+    bukaCetakNota(order, 'a4');
+  }
+}
