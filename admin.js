@@ -103,56 +103,76 @@ function renderAdminAll() {
   renderAdminPesanList();
   renderAdminPesananTable();
 }
-function renderAdminPesananTable() {
-  const tbody = document.getElementById('adminPesananBody');
-  const list = adminState.pesanan || [];
-  if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400">Belum ada pesanan masuk.</td></tr>`;
-    return;
-  }
 
-  const statuses = ['Menunggu Konfirmasi', 'Sedang Diproses / Dicek', 'Selesai', 'Dibatalkan'];
-  tbody.innerHTML = list.map(o => {
-    const safeOrderId = String(o.id_order).replace(/'/g, "\\'");
-    return `
-      <tr class="hover:bg-slate-50 align-top">
-        <td class="py-3 pr-3">
-          <div class="font-mono text-xs font-bold text-slate-800">${o.id_order}</div>
-          <div class="text-[11px] text-slate-400">${o.tanggal}</div>
-          <button type="button" onclick="cetakNotaByOrderId('${safeOrderId}')" class="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold bg-slate-900 hover:bg-emerald-600 text-white px-2.5 py-1 rounded-lg transition">
-            <i class="fa-solid fa-print"></i> Cetak Nota
-          </button>
-        </td>
-        <td class="py-3 pr-3">
-          <div class="font-bold text-slate-800">${o.nama_pelanggan}</div>
-          <div class="text-xs text-slate-500">${o.no_wa} • ${o.tipe_layanan}</div>
-        </td>
-        <td class="py-3 pr-3">
-          <div class="text-xs font-semibold text-slate-700">${o.detail_item}</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">Catatan: ${o.keluhan_catatan || '-'}</div>
-        </td>
-        <td class="py-3 pr-3 font-extrabold text-emerald-600 whitespace-nowrap">${formatRupiah(o.total_estimasi)}</td>
-        <td class="py-3">
-          <select onchange="updateOrderStatus('${safeOrderId}', this.value)" class="text-xs font-bold border border-slate-300 rounded-xl px-2.5 py-1.5 bg-white">
-            ${statuses.map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
-          </select>
-        </td>
-      </tr>
-    `;
-  }).join('');
-}
+// =========================================================
+// KATEGORI RADIO BUTTON & TIPE ITEM
+// =========================================================
+function handleKategoriRadioChange() {
+  const checked = document.querySelector('input[name="itemKategoriRadio"]:checked');
+  const customInput = document.getElementById('itemKategoriCustom');
+  if (!checked || !customInput) return;
 
-function cetakNotaByOrderId(orderId) {
-  const order = (adminState.pesanan || []).find(o => String(o.id_order) === String(orderId));
-  if (!order) {
-    showAdminToast('Data pesanan tidak ditemukan.', 'error');
-    return;
-  }
-  if (typeof bukaCetakNota === 'function') {
-    bukaCetakNota(order, 'a4');
+  if (checked.value === '__LAINNYA__') {
+    customInput.classList.remove('hidden');
+    customInput.required = true;
+    customInput.focus();
+  } else {
+    customInput.classList.add('hidden');
+    customInput.required = false;
+    customInput.value = '';
   }
 }
 
+function getSelectedKategoriValue() {
+  const checked = document.querySelector('input[name="itemKategoriRadio"]:checked');
+  if (!checked) return '';
+  if (checked.value === '__LAINNYA__') {
+    return document.getElementById('itemKategoriCustom').value.trim();
+  }
+  return checked.value;
+}
+
+function setSelectedKategoriValue(kategoriVal) {
+  const radios = Array.from(document.querySelectorAll('input[name="itemKategoriRadio"]'));
+  const customInput = document.getElementById('itemKategoriCustom');
+  const cleanVal = String(kategoriVal || '').trim();
+
+  if (!cleanVal) {
+    const firstRadio = radios.find(r => r.value !== '__LAINNYA__');
+    if (firstRadio) firstRadio.checked = true;
+    customInput.classList.add('hidden');
+    customInput.required = false;
+    customInput.value = '';
+    return;
+  }
+
+  const matched = radios.find(r => r.value !== '__LAINNYA__' && r.value.toLowerCase() === cleanVal.toLowerCase());
+  if (matched) {
+    matched.checked = true;
+    customInput.classList.add('hidden');
+    customInput.required = false;
+    customInput.value = '';
+  } else {
+    const otherRadio = radios.find(r => r.value === '__LAINNYA__');
+    if (otherRadio) otherRadio.checked = true;
+    customInput.classList.remove('hidden');
+    customInput.required = true;
+    customInput.value = cleanVal;
+  }
+}
+
+function handleTipeChange() {
+  const tipe = document.getElementById('itemTipe').value;
+  const stokInput = document.getElementById('itemStok');
+  const mode = document.getElementById('editMode').value;
+  if (mode === 'create') {
+    stokInput.value = tipe === 'Jasa' ? '999' : '5';
+  }
+}
+
+// =========================================================
+// KELOLA KATALOG (TAMBAH / EDIT / HAPUS)
+// =========================================================
 function renderAdminKatalogTable() {
   const tbody = document.getElementById('adminKatalogBody');
   const items = adminState.katalog || [];
@@ -163,6 +183,7 @@ function renderAdminKatalogTable() {
 
   tbody.innerHTML = items.map(item => {
     const isJasa = String(item.tipe).toLowerCase() === 'jasa';
+    const safeId = String(item.id).replace(/'/g, "\\'");
     return `
       <tr class="hover:bg-slate-50">
         <td class="py-2.5 pr-3 font-mono text-xs font-bold text-slate-700">${item.id}</td>
@@ -176,10 +197,10 @@ function renderAdminKatalogTable() {
         <td class="py-2.5 pr-3 font-bold text-slate-800">${formatRupiah(item.harga)}</td>
         <td class="py-2.5 pr-3">${isJasa ? '-' : item.stok}</td>
         <td class="py-2.5 text-right whitespace-nowrap space-x-1.5">
-          <button onclick="startEditItem('${String(item.id).replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-bold">
+          <button type="button" onclick="startEditItem('${safeId}')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-bold">
             Edit
           </button>
-          <button onclick="deleteKatalogItem('${String(item.id).replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-red-100 hover:bg-red-200 text-red-700 text-xs font-bold">
+          <button type="button" onclick="deleteKatalogItem('${safeId}')" class="px-2.5 py-1 rounded-lg bg-red-100 hover:bg-red-200 text-red-700 text-xs font-bold">
             Hapus
           </button>
         </td>
@@ -197,8 +218,8 @@ function startEditItem(id) {
   document.getElementById('itemId').value = item.id;
   document.getElementById('itemId').readOnly = true;
   document.getElementById('itemNama').value = item.nama;
-  document.getElementById('itemKategori').value = item.kategori;
   document.getElementById('itemTipe').value = item.tipe;
+  setSelectedKategoriValue(item.kategori);
   document.getElementById('itemHarga').value = item.harga;
   document.getElementById('itemStok').value = item.stok;
   document.getElementById('itemBadge').value = item.badge || '';
@@ -212,16 +233,25 @@ function resetKatalogForm() {
   document.getElementById('formKatalogTitle').innerHTML = `<i class="fa-solid fa-plus-circle text-emerald-600"></i> Tambah Item Katalog`;
   document.getElementById('katalogForm').reset();
   document.getElementById('itemId').readOnly = false;
+  document.getElementById('itemTipe').value = 'Produk';
   document.getElementById('itemStok').value = '5';
+  setSelectedKategoriValue('Storage & RAM');
 }
 
 async function handleSaveKatalog(e) {
   e.preventDefault();
   const mode = document.getElementById('editMode').value;
+  const kategoriVal = getSelectedKategoriValue();
+
+  if (!kategoriVal) {
+    showAdminToast('Pilih atau isi kategori terlebih dahulu.', 'error');
+    return;
+  }
+
   const payloadItem = {
     id: document.getElementById('itemId').value.trim(),
     nama: document.getElementById('itemNama').value.trim(),
-    kategori: document.getElementById('itemKategori').value.trim(),
+    kategori: kategoriVal,
     tipe: document.getElementById('itemTipe').value,
     harga: Number(document.getElementById('itemHarga').value) || 0,
     stok: Number(document.getElementById('itemStok').value) || 0,
@@ -282,6 +312,9 @@ async function deleteKatalogItem(id) {
   }
 }
 
+// =========================================================
+// PESAN PEMBELI & BALASAN PENJUAL
+// =========================================================
 function renderAdminPesanList() {
   const box = document.getElementById('adminPesanList');
   const list = adminState.pesan || [];
@@ -310,10 +343,10 @@ function renderAdminPesanList() {
         <div class="bg-white border border-slate-200 rounded-xl p-3 text-sm text-slate-700">${m.pesan}</div>
 
         <div class="space-y-2">
-          <label class="block text-xs font-bold text-slate-600">Balasan Penjual (muncul saat pembeli cek balasan di web)</label>
+          <label for="balasInput-${m.id_pesan}" class="block text-xs font-bold text-slate-600">Balasan Penjual (muncul saat pembeli cek balasan di web)</label>
           <textarea id="balasInput-${m.id_pesan}" rows="2" placeholder="Tulis balasan penjual di sini..." class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2 bg-white">${m.balasan_penjual || ''}</textarea>
           <div class="flex flex-wrap items-center gap-2">
-            <button onclick="saveBalasanPesan('${safeId}')" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl transition">
+            <button type="button" onclick="saveBalasanPesan('${safeId}')" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl transition">
               <i class="fa-solid fa-reply mr-1"></i> Simpan Balasan
             </button>
             ${waClean ? `
@@ -357,69 +390,9 @@ async function saveBalasanPesan(idPesan) {
   }
 }
 
-function renderAdminPesananTable() {
-  const tbody = document.getElementById('adminPesananBody');
-  const list = adminState.pesanan || [];
-  if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400">Belum ada pesanan masuk.</td></tr>`;
-    return;
-  }
-
-  const statuses = ['Menunggu Konfirmasi', 'Sedang Diproses / Dicek', 'Selesai', 'Dibatalkan'];
-  tbody.innerHTML = list.map(o => {
-    const safeOrderId = String(o.id_order).replace(/'/g, "\\'");
-    return `
-      <tr class="hover:bg-slate-50 align-top">
-        <td class="py-3 pr-3">
-          <div class="font-mono text-xs font-bold text-slate-800">${o.id_order}</div>
-          <div class="text-[11px] text-slate-400">${o.tanggal}</div>
-        </td>
-        <td class="py-3 pr-3">
-          <div class="font-bold text-slate-800">${o.nama_pelanggan}</div>
-          <div class="text-xs text-slate-500">${o.no_wa} • ${o.tipe_layanan}</div>
-        </td>
-        <td class="py-3 pr-3">
-          <div class="text-xs font-semibold text-slate-700">${o.detail_item}</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">Catatan: ${o.keluhan_catatan || '-'}</div>
-        </td>
-        <td class="py-3 pr-3 font-extrabold text-emerald-600 whitespace-nowrap">${formatRupiah(o.total_estimasi)}</td>
-        <td class="py-3">
-          <select onchange="updateOrderStatus('${safeOrderId}', this.value)" class="text-xs font-bold border border-slate-300 rounded-xl px-2.5 py-1.5 bg-white">
-            ${statuses.map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
-          </select>
-        </td>
-      </tr>
-    `;
-  }).join('');
-}
-
-async function updateOrderStatus(idOrder, status) {
-  try {
-    const res = await fetch(APPS_SCRIPT_URL, {
-      method: 'POST',
-      body: JSON.stringify({
-        action: 'admin',
-        admin_action: 'update_status_order',
-        pin: adminPin,
-        id_order: idOrder,
-        status
-      })
-    });
-    const json = await res.json();
-    if (json.status !== 'success') throw new Error(json.message);
-
-    await loadAdminData();
-    showAdminToast(json.message || 'Status order diperbarui.');
-  } catch (err) {
-    showAdminToast(err.message, 'error');
-  }
-}
-
-// Otomatis masuk jika PIN sudah tersimpan di sesi tab saat ini
-if (adminPin && APPS_SCRIPT_URL && !APPS_SCRIPT_URL.startsWith('MASUKKAN_URL')) {
-  document.getElementById('pinInput').value = adminPin;
-  handlePinLogin(new Event('submit'));
-}
+// =========================================================
+// PESANAN & CETAK NOTA
+// =========================================================
 function renderAdminPesananTable() {
   const tbody = document.getElementById('adminPesananBody');
   const list = adminState.pesanan || [];
@@ -467,49 +440,35 @@ function cetakNotaByOrderId(orderId) {
   }
   if (typeof bukaCetakNota === 'function') {
     bukaCetakNota(order, 'a4');
-  }
-  function handleKategoriRadioChange() {
-  const checked = document.querySelector('input[name="itemKategoriRadio"]:checked');
-  const customInput = document.getElementById('itemKategoriCustom');
-  if (!checked || !customInput) return;
-
-  if (checked.value === '__LAINNYA__') {
-    customInput.classList.remove('hidden');
-    customInput.required = true;
-    customInput.focus();
   } else {
-    customInput.classList.add('hidden');
-    customInput.required = false;
-    customInput.value = '';
+    showAdminToast('Komponen nota.js belum dimuat.', 'error');
   }
 }
 
-function getSelectedKategoriValue() {
-  const checked = document.querySelector('input[name="itemKategoriRadio"]:checked');
-  if (!checked) return '';
-  if (checked.value === '__LAINNYA__') {
-    return document.getElementById('itemKategoriCustom').value.trim();
-  }
-  return checked.value;
-}
+async function updateOrderStatus(idOrder, status) {
+  try {
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify({
+        action: 'admin',
+        admin_action: 'update_status_order',
+        pin: adminPin,
+        id_order: idOrder,
+        status
+      })
+    });
+    const json = await res.json();
+    if (json.status !== 'success') throw new Error(json.message);
 
-function setSelectedKategoriValue(kategoriVal) {
-  const radios = Array.from(document.querySelectorAll('input[name="itemKategoriRadio"]'));
-  const customInput = document.getElementById('itemKategoriCustom');
-  const cleanVal = String(kategoriVal || '').trim();
-
-  const matched = radios.find(r => r.value !== '__LAINNYA__' && r.value.toLowerCase() === cleanVal.toLowerCase());
-  if (matched) {
-    matched.checked = true;
-    customInput.classList.add('hidden');
-    customInput.required = false;
-    customInput.value = '';
-  } else {
-    const otherRadio = radios.find(r => r.value === '__LAINNYA__');
-    if (otherRadio) otherRadio.checked = true;
-    customInput.classList.remove('hidden');
-    customInput.required = true;
-    customInput.value = cleanVal;
+    await loadAdminData();
+    showAdminToast(json.message || 'Status order diperbarui.');
+  } catch (err) {
+    showAdminToast(err.message, 'error');
   }
 }
+
+// Otomatis masuk jika PIN sudah tersimpan di sesi tab saat ini
+if (adminPin && APPS_SCRIPT_URL && !APPS_SCRIPT_URL.startsWith('MASUKKAN_URL')) {
+  document.getElementById('pinInput').value = adminPin;
+  handlePinLogin(new Event('submit'));
 }
